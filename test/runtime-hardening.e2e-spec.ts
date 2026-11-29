@@ -33,4 +33,11 @@ describe('Runtime hardening (e2e)', () => {
 
     await request(server).get('/').expect(429);
   });
+
+  it('never throttles /health probes', async () => {
+    const server = app.getHttpServer();
+    for (let i = 0; i < 6; i++) {
+      await request(server).get('/health').expect(200);
+    }
+  });
 });
