@@ -1,0 +1,3 @@
+# Use zod (via nestjs-zod) instead of class-validator for validation
+
+We validate environment variables, request DTOs and the global validation pipe with zod and `nestjs-zod`, rather than Nest's default class-validator/class-transformer `ValidationPipe`. One schema style covers both env and DTOs, and zod avoids depending on `emitDecoratorMetadata`, which Vitest's esbuild transform does not emit and which makes DI and validation fragile in tests. The cost is departing from the Nest ecosystem default (most docs and examples assume class-validator) and relying on a smaller third-party integration package.
