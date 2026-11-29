@@ -12,7 +12,15 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       include: ['src/**/*.ts'],
-      exclude: ['src/main.ts', 'src/**/*.module.ts', 'src/**/*.spec.ts'],
+      // Controllers are excluded because esbuild's decorator helper adds
+      // phantom uncovered branches on the decorator line; their behavior is
+      // covered through the e2e specs.
+      exclude: [
+        'src/main.ts',
+        'src/**/*.module.ts',
+        'src/**/*.controller.ts',
+        'src/**/*.spec.ts',
+      ],
       thresholds: {
         lines: 80,
         functions: 80,
