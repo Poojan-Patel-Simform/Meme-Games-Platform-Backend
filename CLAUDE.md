@@ -23,3 +23,13 @@ Freshly scaffolded NestJS 12 starter (only `AppModule`, `AppController`, `AppSer
 - **Tests use Vitest, not Jest**, with `globals: true` and `vite-tsconfig-paths` for tsconfig path aliases. Unit specs live beside source (`src/*.spec.ts`); e2e specs live in `test/`.
 - Decorators rely on `experimentalDecorators` + `emitDecoratorMetadata`; Vitest's default esbuild transform doesn't emit decorator metadata, so check how existing specs build their `Test.createTestingModule` setup if DI injection comes back `undefined`.
 - `main.ts` uses top-level `await` for bootstrap.
+
+## Agent skills
+
+### Issue tracker
+
+Issues and specs are local markdown files under `.scratch/<feature-slug>/`. See `docs/agents/issue-tracker.md`.
+
+### Domain docs
+
+Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
